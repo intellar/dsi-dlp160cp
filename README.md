@@ -20,6 +20,25 @@ Logiciels, documentation Raspberry Pi et boîtier imprimable en 3D pour piloter 
 
 ## Installation rapide (Raspberry Pi OS 64-bit)
 
+### Option 1 : package `.deb` (recommandé)
+
+Téléchargez le dernier `.deb` dans [Releases](https://github.com/intellar/dsi-dlp160cp/releases), puis :
+
+```bash
+sudo apt install ./dsi-dlp160cp_*.deb
+sudo reboot
+```
+
+Le package contient l’overlay **`dlp160cp-dsi.dtbo` précompilé**, la CLI Python **`dlp160-dsi`**, le service **`systemd`** et le driver noyau géré par **DKMS** (recompilé automatiquement à chaque mise à jour du noyau Raspberry Pi OS).
+
+Pour désinstaller proprement :
+
+```bash
+sudo apt remove dsi-dlp160cp
+```
+
+### Option 2 : depuis les sources
+
 ```bash
 sudo apt update && sudo apt install -y raspberrypi-kernel-headers device-tree-compiler python3-pip i2c-tools
 git clone https://github.com/intellar/dsi-dlp160cp.git dsi-dlp160cp
