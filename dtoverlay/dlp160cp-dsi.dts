@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Device Tree Overlay for Intellar DSI-DLP160CP (TI DLPDLCR160CPEVM) on Raspberry Pi 5
+ *
+ * Usage in /boot/firmware/config.txt:
+ *   dtoverlay=dlp160cp-dsi            # Default: CAM/DISP 1 (dsi1), 4 lanes
+ *   dtoverlay=dlp160cp-dsi,dsi0       # Use CAM/DISP 0 (dsi0), 4 lanes
+ *   dtoverlay=dlp160cp-dsi,lanes=2    # Optional 2-lane override (requires R47 on EVM)
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	frag0: fragment@0 {
+		target = <&dsi1>;
+		__overlay__ {
+			status = "okay";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port {
+				dsi_out: endpoint {
+					remote-endpoint = <&panel_in>;
+					data-lanes = <1 2 3 4>;
+				};
+			};
+
+			dlp160cp: panel@0 {
+				compatible = "ti,dlpc3421-dsi";
+				reg = <0>;
+				dsi-lanes = <4>;
+
+				port {
+					panel_in: endpoint {
+						remote-endpoint = <&dsi_out>;
+					};
+				};
+			};
+		};
+	};
+
+	frag1: fragment@1 {
+		target = <&i2c_csi_dsi1>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	__overrides__ {
+		dsi0 = <&frag0>, "target:0=", <&dsi0>,
+		       <&frag1>, "target:0=", <&i2c_csi_dsi0>;
+		lanes = <&dlp160cp>, "dsi-lanes:0";
+	};
+};

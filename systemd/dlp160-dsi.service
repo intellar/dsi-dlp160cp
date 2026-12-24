@@ -1,0 +1,16 @@
+[Unit]
+Description=Intellar DSI-DLP160CP — Initialize TI DLPC3421 into 4-Lane MIPI DSI mode
+After=multi-user.target
+
+[Service]
+Type=oneshot
+# Let the EVM MSPM0G3507 boot menu release the I2C bus (~6 s) and fb0 appear
+ExecStartPre=/bin/sleep 6
+# init-dsi pauses the Pi DSI stream (fb0 blank) so the lanes are LP11 during DLPC3421 setup
+ExecStart=/usr/local/bin/dlp160-dsi init-dsi --width 640 --height 360 --hs-clk 96
+# Orientation (14h): validated on bench = short-axis flip only
+# (= previous long-axis flip rotated 180 deg)
+ExecStartPost=/usr/local/bin/dlp160-dsi flip --v
+
+[Install]
+WantedBy=multi-user.target

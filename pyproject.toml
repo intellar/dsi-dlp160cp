@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlp160-dsi"
+version = "0.1.0"
+description = "Intellar Python SDK & CLI for TI DLPDLCR160CPEVM over Raspberry Pi 5 MIPI DSI"
+requires-python = ">=3.9"
+dependencies = ["smbus2>=0.4.3"]
+
+[project.scripts]
+dlp160-dsi = "dlp160_dsi.cli:main"
+
+[tool.setuptools]
+packages = ["dlp160_dsi"]
