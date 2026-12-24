@@ -6,11 +6,23 @@ Logiciels, documentation Raspberry Pi et boîtier imprimable en 3D pour piloter 
 - **Driver DRM noyau** (`panel-ti-dlpc3421`), **Device Tree overlay** (`dlp160cp-dsi.dtbo`), **service `systemd`** et **SDK/CLI Python** (`dlp160-dsi`).
 - **Boîtier 3D 2 pièces** pour Raspberry Pi 5 + support EVM inclus dans [`enclosure/`](enclosure/README.md).
 
+## Photos de la carte (`Rev 2.0-top`)
+
+| Face supérieure (`F.Cu`) | Face inférieure (`B.Cu`) |
+| :---: | :---: |
+| ![Face supérieure du PCB Intellar DSI-DLP160CP](media/dsi-dlp160cp-pcb-top.jpg) | ![Face inférieure du PCB Intellar DSI-DLP160CP](media/dsi-dlp160cp-pcb-bottom.jpg) |
+| *Connecteur FPC 22 broches, ESD, I2C vers `J8`, port Qwiic, LED `3V3` et pastilles `IO0/IO1/GND`* | *Connecteur Hirose 36 broches `J2` uniquement (`4-Lane MIPI DSI`)* |
+
+| Montée sur `J10` (`DLPDLCR160CPEVM`) | Connexion Raspberry Pi 5 (1 seule nappe FPC) |
+| :---: | :---: |
+| ![DSI-DLP160CP montée sur J10 de l'EVM](media/dsi-dlp160cp-j10-mounted.jpg) | ![Banc de test Raspberry Pi 5 + DSI-DLP160CP + EVM](media/dsi-dlp160cp-bench-setup.jpg) |
+| *Adaptateur enfiché sur `J10`, câble I2C vers `J8` et port Qwiic libre* | *Pi 5 relié par une seule nappe FPC 22 broches — les 40 GPIOs restent libres* |
+
 ## Installation rapide (Raspberry Pi OS 64-bit)
 
 ```bash
 sudo apt update && sudo apt install -y raspberrypi-kernel-headers device-tree-compiler python3-pip i2c-tools
-git clone <URL_DU_REPO> dsi-dlp160cp
+git clone https://github.com/intellar/dsi-dlp160cp.git dsi-dlp160cp
 cd dsi-dlp160cp
 chmod +x install.sh
 sudo ./install.sh
