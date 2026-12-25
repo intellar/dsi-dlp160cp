@@ -5,6 +5,7 @@ Logiciels, documentation Raspberry Pi et boîtier imprimable en 3D pour piloter 
 - **100 % des 40 GPIOs** du Raspberry Pi 5 restent libres.
 - **Driver DRM noyau** (`panel-ti-dlpc3421`), **Device Tree overlay** (`dlp160cp-dsi.dtbo`), **service `systemd`** et **SDK/CLI Python** (`dlp160-dsi`).
 - **Boîtier 3D 2 pièces** pour Raspberry Pi 5 + support EVM inclus dans [`enclosure/`](enclosure/README.md).
+- **Démo vidéo (YouTube)** : https://youtube.com/shorts/hbJCOSmcXzk
 
 ## Photos de la carte (`Rev 2.0-top`)
 
