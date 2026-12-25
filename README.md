@@ -63,7 +63,7 @@ dtoverlay=dlp160cp-dsi,dsi0
 ## Branchements matériels
 
 1. **Nappe MIPI DSI (`J1`, FPC 22 broches `0.5 mm`) :**
-   - Utiliser un câble **Type B** (contacts opposés) et vérifier la continuité **Pin 1 ↔ Pin 1** (`Pin 1 = GND`, `Pin 22 = +3.3 V`) avant la première mise sous tension.
+   - Utiliser un câble **Type A** (contacts du même côté / *same-side*, non inversé) et vérifier la continuité **Pin 1 ↔ Pin 1** (`Pin 1 = GND`, `Pin 22 = +3.3 V`) avant la première mise sous tension.
    - Connecter sur **`CAM/DISP 1`** (ou **`CAM/DISP 0`** avec `,dsi0`).
 2. **Câble I2C (`J3` → EVM `J8`, JST ZH 4 broches `1.5 mm`) :**
    - **Attention (Rev 2.0-top) :** le symbole schématique TI `J8` ne suit pas l'ordre physique du PCB `DLP094B`. Sur la carte `DSI-DLP160CP Rev 2.0-top`, les fils côté `J8` doivent être ordonnés ainsi :
