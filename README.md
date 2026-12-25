@@ -66,15 +66,7 @@ dtoverlay=dlp160cp-dsi,dsi0
    - Utiliser un câble **Type A** (contacts du même côté / *same-side*, non inversé) et vérifier la continuité **Pin 1 ↔ Pin 1** (`Pin 1 = GND`, `Pin 22 = +3.3 V`) avant la première mise sous tension.
    - Connecter sur **`CAM/DISP 1`** (ou **`CAM/DISP 0`** avec `,dsi0`).
 2. **Câble I2C (`J3` → EVM `J8`, JST ZH 4 broches `1.5 mm`) :**
-   - **Attention (Rev 2.0-top) :** le symbole schématique TI `J8` ne suit pas l'ordre physique du PCB `DLP094B`. Sur la carte `DSI-DLP160CP Rev 2.0-top`, les fils côté `J8` doivent être ordonnés ainsi :
-
-     | `J3` (`DSI-DLP160CP Rev 2.0-top`) | Signal | `J8` (`EVM DLP094B`, haut `TP18` → bas `U10`) |
-     | --- | --- | --- |
-     | `J3-1` | `NC` | `J8-1` (`DEV_P3P3V`, DNI) |
-     | `J3-4` | `GND` | `J8-2` (`DGND`) |
-     | `J3-2` | `SCL` | `J8-3` (`DEV_SCL`) |
-     | `J3-3` | `SDA` | `J8-4` (`DEV_SDA`) |
-
+   - **Note (`Rev 2.0-top`) :** utilisez le câble I2C fourni/adapté à la `Rev 2.0-top` (l’ordre physique de `J8` sur le PCB TI ne correspond pas à un câble droit 1-pour-1 ; consultez la note de câblage incluse avec votre carte si vous fabriquez votre propre câble).
    - Vérifier que le cavalier **`SH-J6` (`I2C_EN`)** sur l'EVM est bien positionné sur les broches **`1–2`**.
 3. **Alimentation :**
    - Alimenter le `DLPDLCR160CPEVM` via son port **USB-C (`5 V / 1 A`)** puis basculer **`SW1` sur ON**.

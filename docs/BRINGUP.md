@@ -20,24 +20,9 @@ Guide détaillé pour installer, vérifier et dépanner le **TI DLPDLCR160CPEVM*
 1. **Continuité du câble FPC 22 broches (`J1`, `0.5 mm`) :**
    - Vérifier **Pin 1 ↔ Pin 1** sur un câble nu avant le premier allumage (`Pin 1 = GND`, `Pin 22 = +3.3 V`, sérigraphié sur `F.SilkS`).
    - Utiliser un câble **Type A** (contacts du même côté / *same-side*, non inversé) sur **`CAM/DISP 1`** (ou ajouter `,dsi0` à `dtoverlay=dlp160cp-dsi` pour `CAM/DISP 0`).
-2. **Câble I2C (`J3` → EVM `J8`, connecteurs `S4B-ZR` 4 broches JST ZH `1.5 mm`) :**
-   > **ERRATUM MATÉRIEL (Rev 2.0-top) :**
-   > Le symbole schématique `J8` de `DLP094A` ne suit pas l'ordre physique des broches sur le PCB `DLP094B` (confirmé par la netlist Gerber `IPC356A.ipc` et au multimètre). De haut (côté `TP18`) en bas (côté `U10`) :
-   > - `J8-1` = `DEV_P3P3V` (`0 V`, `R59` DNI)
-   > - `J8-2` = **`DGND` (`GND`)**
-   > - `J8-3` = **`DEV_SCL` (`3.3 V`)**
-   > - `J8-4` = **`DEV_SDA` (`3.3 V`)**
-   >
-   > Sur `DSI-DLP160CP Rev 2.0-top`, `J3` est câblé `1:NC, 2:SCL, 3:SDA, 4:GND`. Un câble droit 1-pour-1 **ne fonctionne donc pas sur la Rev 2.0-top** (il relie `J3-2 SCL` à `J8-2 GND`). Réorganiser les 4 fils côté `J8` (sans soudure, en soulevant les languettes du boîtier JST ZH) :
-
-     | `J3` (`DSI-DLP160CP Rev 2.0-top`) | Signal | `J8` (`EVM DLP094B`, haut `TP18` → bas `U10`) |
-     | --- | --- | --- |
-     | **`J3-1`** | `NC` | **`J8-1`** (`DEV_P3P3V` DNI, haut côté `TP18`) |
-     | **`J3-4`** | **`GND`** | **`J8-2`** (`DGND`, 2ᵉ broche) |
-     | **`J3-2`** | **`SCL`** | **`J8-3`** (`DEV_SCL`, 3ᵉ broche) |
-     | **`J3-3`** | **`SDA`** | **`J8-4`** (`DEV_SDA`, bas côté `U10`) |
-
-   - Vérifier que le cavalier **`SH-J6` (`I2C_EN`)** sur l'EVM est bien en place sur les broches **`1–2`** (côté pastille carrée, active le buffer `U11` `TXS0102`).
+2. **Câble I2C (`J3` → EVM `J8`, JST ZH 4 broches `1.5 mm`) :**
+   > **Note (`Rev 2.0-top`) :** l'ordre physique des broches de `J8` sur le PCB `DLP094B` ne correspond pas à un câble droit 1-pour-1 depuis `J3`. Utilisez le câble fourni/adapté à la `Rev 2.0-top` (la future `Rev 2.1` utilisera un câble droit standard).
+   - Vérifier que le cavalier **`SH-J6` (`I2C_EN`)** sur l'EVM est bien en place sur les broches **`1–2`** (côté pastille carrée, active le translateur de niveau I2C).
 3. **Alimentation de l'EVM :**
    - Alimenter l'EVM par son port **USB-C (`5 V / 1 A`)**, puis basculer **`SW1` sur ON**.
    - Vérifier que la LED **`D4` (`3V3`)** de la carte adaptatrice `DSI-DLP160CP` est allumée.
@@ -166,7 +151,7 @@ echo 0 | sudo tee /sys/class/graphics/fb0/blank   # Redémarrage LP11 -> HS
 
 | Symptôme | Cause probable | Solution |
 | --- | --- | --- |
-| `SDA`/`SCL` tirés à `lo` (`pinctrl get 40,41`) | Câble `J3 ↔ J8` inversé ou court-circuit | Vérifier l'ordre des fils côté `J8` (`J3-1, J3-4, J3-2, J3-3`) |
+| `SDA`/`SCL` tirés à `lo` (`pinctrl get 40,41`) | Câble `J3 ↔ J8` inadapté ou court-circuit | Utiliser le câble adapté à la `Rev 2.0-top` (voir §2) |
 | `i2cdetect` vide (`0x08–0x77`) | Cavalier `SH-J6` (`I2C_EN`) sur `2–3` | Basculer `SH-J6` sur **`1–2`** |
 | Checkerboard ou dernière image figé après `init-dsi` | Flux HS actif pendant la config | Relancer `dlp160-dsi init-dsi` (sans `--no-pause`) ou blanker `fb0` |
 | `short_status = 0x83` | Erreur de commande I2C ou contention `MSPM0G3507` | Attendre 6 s après `SW1 ON` (ou utiliser `conf.txt` avec `boot_up_mode 3`) |
